@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PaperBall Scoreboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0b6623;
+    color: white;
+    text-align: center;
+}
+
+.team {
+    background: black;
+    margin: 5px;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🏆 PaperBall Scoreboard</h1>
+<h2 id="round">Octavos</h2>
+
+<div class="container" id="bracket"></div>
+
+<button onclick="nextRound()">⏭ Siguiente ronda</button>
+
+<script>
+let round = "Octavos";
+
+let teams = [
+ "Equipo A","Equipo B",
+ "Equipo C","Equipo D",
+ "Equipo E","Equipo F",
+ "Equipo G","Equipo H"
+];
+
+let winners = [];
+
+function render() {
+    let html = "";
+
+    for (let i = 0; i < teams.length; i += 2) {
+        html += `
+        <div>
+            <div class="team" onclick="selectWinner('${teams[i]}')">${teams[i]}</div>
+            <div class="team" onclick="selectWinner('${teams[i+1]}')">${teams[i+1]}</div>
+        </div>`;
+    }
+
+    document.getElementById("bracket").innerHTML = html;
+    document.getElementById("round").innerText = round;
+}
+
+function selectWinner(team) {
+    winners.push(team);
+}
+
+function nextRound() {
+
+    if (winners.length < 2) return;
+
+    teams = [...winners];
+    winners = [];
+
+    if (round == "Octavos") round = "Cuartos";
+    else if (round == "Cuartos") round = "Semifinal";
+    else if (round == "Semifinal") round = "Final";
+    else round = "🏆 Campeón";
+
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
